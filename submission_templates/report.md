@@ -1,7 +1,7 @@
 ---
 candidate_name: ""
 github_repo: ""
-llm_models: []                # provider, model and purpose, e.g. ["OpenAI gpt-x (solutions)"]. Use ["none"] if no LLM is used.
+llm_models: [] # provider, model and purpose, e.g. ["OpenAI gpt-x (solutions)"]. Use ["none"] if no LLM is used.
 embedding_model: ""           # e.g. "bge-small-en". Use "none" if none is used.
 retrieval: ""                 # one line, e.g. "BM25 + vector search, top 5"
 storage: []                   # e.g. ["LanceDB"] or ["JSON files"]
@@ -9,11 +9,10 @@ extensions_built: []          # optional extras built, from: mcp, graphrag, smar
 avg_cost_usd_per_ticket: 0.0  # must equal the value in metrics.json
 p95_latency_seconds: 0.0      # 95% of tickets complete within this many seconds
 ---
-
 <!-- WRITE THIS REPORT YOURSELF. Do not use ChatGPT, Claude or any other AI tool to write, rewrite or edit it.
      A spell-checker is fine. Short bullet points and plain English are fine.
      We are assessing your own reasoning, not polished text.
-
+     
      Rules:
      - Keep the 7 "## N." headings exactly as written, in this order. Do not add ### headings.
      - Stay within each section's word limit (shown in brackets). Code blocks and tables are not counted.

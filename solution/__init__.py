@@ -1,0 +1,2 @@
+"""AI support ticket assistant."""
+

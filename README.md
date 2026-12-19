@@ -177,3 +177,34 @@ Do not add code, screenshots, notebooks or other files inside `submission/`. You
 4. **Honest reporting.** If something does not work, say so in your report. Honest engineering and clear reasoning are valued more than artificially impressive results.
 
 This assignment tests how you approach a real-world AI engineering problem. A perfect, production-ready system is not expected. We want to see whether you can break down a problem, make sensible technical decisions, build a working solution, evaluate it honestly and understand its limitations.
+
+
+## Local implementation setup
+
+The current implementation uses the Gemini Developer API. Install dependencies, create a local environment file from the template, and add your own key:
+
+```bash
+python -m pip install -r requirements.txt
+cp -n .env.example .env
+# Edit .env and set GEMINI_API_KEY. Do not commit .env.
+python -m solution index --tickets data/tickets/past_tickets.json
+python -m solution predict --input my_tickets.jsonl --output predictions.jsonl
+python -m solution view --predictions predictions.jsonl --ticket-id T-90001 --role client
+```
+
+`predict` accepts `--concurrency N`; its default is `MAX_CONCURRENCY` from `.env`. Each nonblank input line produces one prediction line, including a manual fallback when that ticket cannot be processed.
+
+Evaluate the practice set and generate the required metrics file with:
+
+```bash
+python -m solution evaluate --gold data/tickets/practice_tickets.json --out submission/metrics.json --details eval/reports/latest.json
+```
+
+Add `--no-cache` for a fresh provider call per ticket.
+
+Install the optional UI dependencies and launch the interactive app with:
+
+```bash
+python -m pip install -r requirements-ui.txt
+streamlit run ui/app.py
+```

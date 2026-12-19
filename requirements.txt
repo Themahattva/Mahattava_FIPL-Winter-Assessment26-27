@@ -1,0 +1,4 @@
+pydantic>=2.0,<3
+jsonschema>=4.20
+google-genai>=1.0,<3
+python-dotenv>=1.0

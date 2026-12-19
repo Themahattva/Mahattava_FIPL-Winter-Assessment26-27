@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 .venv/
 index/
+.cache/
+eval/reports/
+IMPLEMENTATION_PLAN*.md
+.DS_Store
+*.tmp
