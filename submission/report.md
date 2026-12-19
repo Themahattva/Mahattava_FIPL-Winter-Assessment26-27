@@ -47,7 +47,7 @@ flowchart LR
 ```
 
 ## 3. How it decides
-R1 (Can AI handle it): The prompt defines standard ERP issues as solvable (even if no KB match exists) and excludes training, new features, hardware, pricing, licensing, and data migrations. Post-processing also marks any ticket with a known indexed error code as solvable (0.95 confidence). Malformed or failed tickets fall back to manual.
+R1 (Can AI handle it): The prompt defines standard ERP issues as solvable (even if no KB match exists) and excludes training, new features, hardware, pricing, licensing, and data migrations. Post-processing also marks any ticket with a known indexed error code as solvable (0.95 confidence).Failed tickets fall back to manual.
 
 R2 (Is it clear): The model checks whether enough detail exists to give a specific fix and lists missing details plus a suggested rewrite when not. Post-processing forces is_clear = false if the ticket has fewer than 5 words.
 
@@ -68,7 +68,7 @@ I have indexed 60 historical tickets and 65 module note chunks in JSON/JSONL fil
 
 3.Code Map JSON exact match for extracted error codes and configuration keys.
 
-The results get aggregated using the Reciprocal Rank Fusion (1 / (60 + rank)), giving +0.05 boost for exact code matches, de-duped by error code signatures, and yielding 5 tickets and 2-3 module note chunks at most.
+The results get aggregated using the Reciprocal Rank Fusion (1 / (60 + rank)), giving + 0.05 boost for exact code matches, de-duped by error code signatures, and yielding 5 tickets and 2-3 module note chunks at most.
 
 I preferred it over BM25 and dense embeddings since the former does not support typos and might rank rarer codes lower, while the latter will incur additional API costs and latency without any gain on exact codes.
 
