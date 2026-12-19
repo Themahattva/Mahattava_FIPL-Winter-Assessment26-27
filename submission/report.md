@@ -1,13 +1,13 @@
 ---
 candidate_name: "Mahattava Sahu"
-github_repo: ""
+github_repo: "https://github.com/Themahattva/Mahattava_FIPL-Winter-Assessment26-27.git"
 llm_models: [Google gemini-3.5-flash-lite] # provider, model and purpose, e.g. ["OpenAI gpt-x (solutions)"]. Use ["none"] if no LLM is used.
 embedding_model: "none"           # e.g. "bge-small-en". Use "none" if none is used.
 retrieval: "BM25 + char 3-5gram TF-IDF + exact code/key RRF, top 5 tickets + 2-3 note chunks"   # one line, e.g. "BM25 + vector search, top 5"
 storage: ["JSON and JSONL files"]                   # e.g. ["LanceDB"] or ["JSON files"]
 extensions_built: [smarter_retrieval, safety, cost_speed]          # optional extras built, from: mcp, graphrag, smarter_retrieval, better_testing, safety, cost_speed
 avg_cost_usd_per_ticket: 0.0013  # must equal the value in metrics.json
-p95_latency_seconds: 14.93 seconds     # 95% of tickets complete within this many seconds
+p95_latency_seconds: 14.93 # 95% of tickets complete within this many seconds
 ---
 <!-- WRITE THIS REPORT YOURSELF. Do not use ChatGPT, Claude or any other AI tool to write, rewrite or edit it.
      A spell-checker is fine. Short bullet points and plain English are fine.
@@ -102,7 +102,7 @@ What happened: Predicted solvable_by_ai = false (gold: true).
 Why: The LLM saw no_answer_in_kb for error code FIN-STMT-733 and marked the ticket unsolvable, even though solvable means "standard support problem," not "answer exists in KB."
 How to fix: In postprocess.py, any ticket with a valid ERP error code (CODE_RE match) should default to solvable = true unless it matches an out-of-scope category (training, feature request, pricing, etc.).
 
-3.T-20019 (Shelves disagree) — or T-20020 / T-20017
+3.T-20019 (Shelves disagree) 
 
 What happened: Predicted solvable_by_ai = false (gold: true), is_clear = false (gold: true), and module = finance (gold: inventory).
 Why: With no matching KB ticket, the LLM conflated "unknown in KB" with both unsolvable and unclear, and fell back to the noisy portal module (finance).
